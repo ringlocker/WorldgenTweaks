@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "worldgentweaks",
+  "version": "${version}",
+  "name": "WorldgenTweaks",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "GPL-3.0",
+  "icon": "assets/worldgentweaks/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "com.github.ringlocker.worldgentweaks.client.WorldgenTweaksClient"
+    ],
+    "main": [
+      "com.github.ringlocker.worldgentweaks.WorldgenTweaks"
+    ]
+  },
+  "mixins": [
+    "worldgentweaks.mixins.json"
+  ],
+  "accessWidener" : "worldgentweaks.accesswidener",
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

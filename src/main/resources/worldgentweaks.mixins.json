@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.github.ringlocker.worldgentweaks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "worldgen.feature.SnowAndFreezeFeatureMixin",
+    "worldgen.feature.TreeFeatureMixin",
+    "worldgen.surfacebuilder.SteepMaterialConditionMixin",
+    "worldgen.surfacebuilder.SurfaceSystemMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
