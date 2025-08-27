@@ -24,10 +24,10 @@ public class TreeFeatureMixin {
     @Inject(method = "place(Lnet/minecraft/world/level/levelgen/feature/FeaturePlaceContext;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/structure/BoundingBox;encapsulatingPositions(Ljava/lang/Iterable;)Ljava/util/Optional;", shift = At.Shift.BEFORE))
     private void snowOnLeaves(FeaturePlaceContext<TreeConfiguration> featurePlaceContext, CallbackInfoReturnable<Boolean> cir, @Local(ordinal = 2) Set<BlockPos> leaves) {
         WorldGenLevel world = featurePlaceContext.level();
-        for (BlockPos leafPos : leaves) {
-            BlockPos snowPos = leafPos.above();
-            if (world.isEmptyBlock(snowPos) && world.getBiome(snowPos).value().shouldSnow(world, snowPos)) {
-                world.setBlock(snowPos, Blocks.SNOW.defaultBlockState(), BLOCK_UPDATE_FLAGS);
+        for (BlockPos leaf : leaves) {
+            BlockPos above = leaf.above();
+            if (world.isEmptyBlock(above) && world.getBiome(above).value().shouldSnow(world, above)) {
+                world.setBlock(above, Blocks.SNOW.defaultBlockState(), BLOCK_UPDATE_FLAGS);
             }
         }
     }
